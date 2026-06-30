@@ -1,0 +1,36 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_size = 4
+indent_style = space
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.md]
+trim_trailing_whitespace = false
+
+[*.{yml,yaml}]
+indent_size = 2
+
+[docker-compose.yml]
+indent_size = 4
+
+[*.php]
+ij_php_anonymous_brace_style = next_line
+ij_php_blank_lines_before_return_statement = 1
+ij_php_comma_after_last_array_element = true
+ij_php_concat_spaces = false
+ij_php_force_empty_classes_in_one_line = true
+ij_php_force_empty_methods_in_one_line = true
+ij_php_force_short_declaration_array_style = true
+ij_php_keep_simple_classes_in_one_line = true
+ij_php_multiline_closure_lambda_on_new_line = false
+ij_php_phpdoc_blank_line_before_tags = true
+ij_php_phpdoc_param_spaces_between_name_and_description = 2
+ij_php_phpdoc_param_spaces_between_tag_and_type = 2
+ij_php_phpdoc_param_spaces_between_type_and_name = 2
+ij_php_space_after_type_cast = true
+ij_php_space_after_unary_not = true
+ij_php_space_before_short_closure_left_parenthesis = true

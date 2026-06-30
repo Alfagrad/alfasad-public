@@ -1,0 +1,471 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+
+    svg {
+        @apply h-[1.5em]
+    }
+
+    .center {
+        @apply flex items-center justify-center
+    }
+
+    .hover {
+        &-opacity {
+            @apply c-pointer hover:opacity-light t-opacity
+        }
+
+        &-scale {
+            @apply c-pointer transform hover:scale-125 t-transform
+        }
+    }
+}
+
+
+@layer utilities {
+
+
+
+    .absolute {
+        &.center {
+            @apply top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2
+        }
+    }
+
+    .color {
+
+        &-breezy {
+            &.hover {
+                @apply c-pointer hover:bg-breezy-dark hover:text-breezy-light t-colors
+            }
+
+            @apply bg-breezy
+        }
+
+        &-main {
+            &.hover {
+                @apply hover-opacity
+            }
+
+            svg {
+                @apply fill-white
+            }
+
+            &-invert {
+                &.hover {
+                    @apply c-pointer hover:bg-main hover:text-white t-colors
+                }
+
+
+            }
+
+            @apply text-white bg-main
+        }
+
+        &-secondary {
+            &.hover {
+                @apply hover-opacity
+            }
+
+            @apply text-white bg-secondary
+        }
+
+        &-soft {
+            @apply bg-stone-light border border-stone-dark
+        }
+
+        &-stone {
+            &.hover {
+                @apply c-pointer hover:bg-stone-light t-colors
+            }
+
+            @apply border border-stone text-stone-dark
+        }
+
+        &-error {
+            .hover {
+                @apply c-pointer hover:text-red-500 t-colors
+            }
+
+            &-dark {
+                @apply bg-error-dark text-white
+            }
+
+            @apply bg-red-100 border-red-300 text-red-700
+        }
+
+        &-success {
+            .hover {
+                @apply c-pointer hover:text-green-500 t-colors
+            }
+
+            @apply bg-green-100 border-green-300 text-green-700
+        }
+    }
+
+    .j {
+        &a {
+            @apply justify-around
+        }
+
+        &b {
+            @apply justify-between
+        }
+
+        &c {
+            @apply justify-center
+        }
+
+        &e {
+            @apply justify-end
+        }
+
+        &s {
+            @apply justify-start
+        }
+    }
+
+    .ic {
+        @apply items-center
+    }
+
+    .is {
+        @apply items-start
+    }
+
+    .grayscale-btn {
+        @apply grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-110 transition-all cursor-pointer
+    }
+
+    .c-pointer {
+        @apply cursor-pointer
+    }
+
+    .t-all {
+        @apply transition-all
+    }
+
+}
+
+html,
+body {
+    @apply scroll-smooth
+}
+
+li {
+    @apply list-inside
+}
+
+.catalogue-item-ico {
+    @apply min-w-4 min-h-4 object-cover
+}
+
+.catalogue-line {
+    &-cell {
+        @apply min-h-20 top-0 flex center
+    }
+
+    @apply min-h-20
+}
+
+form .disabled {
+    @apply cursor-no-drop opacity-50
+}
+
+.msg {
+    &-error {
+        @apply text-xs text-red-500
+    }
+
+    &-success {
+        @apply text-xs text-green-500
+    }
+}
+
+.alert {
+    &-error {
+        @apply color-error
+    }
+
+    &-success {
+        @apply color-success
+    }
+
+    li {
+        @apply list-disc
+    }
+
+    @apply px-10 py-3 border border-solid rounded-lg text-left
+}
+
+.bordered {
+    &-error {
+        @apply border rounded-md border-red-500
+    }
+}
+
+.btn {
+    &-main {
+        @apply btn color-main hover:opacity-75
+    }
+
+    &-soft {
+        @apply btn color-soft hover:bg-stone-dark hover:text-white
+    }
+
+    @apply c-pointer p-sm center
+}
+
+.checker {
+    &.active span {
+        @apply block
+    }
+
+    span {
+        @apply hidden text-gray-800 text-lg
+    }
+
+    @apply w-4 h-4 border-gray-600 rounded-sm bg-white cursor-pointer center box-border border
+}
+
+
+
+.input {
+    @apply p-sm border border-stone-dark
+}
+
+.left-side2 {
+    @apply w-1/4
+}
+
+.left-side {
+
+    ul ul {
+        @apply lg:left-[300px] xl:left-[350px]
+    }
+
+    @apply flex-0 w-full md:w-[250px] lg:w-[300px] xl:w-[350px] mr-0 md:mr-4
+}
+
+.link {
+    @apply cursor-pointer hover:text-main transition-all
+}
+
+.mobile-title {
+    @apply block md:hidden
+}
+
+.promo-link-mobile {
+    @apply block link c-pointer hover:bg-main hover:text-white px-2 py-1 font-bold c-pointer
+}
+
+.spinner {
+    @apply p-1 rounded-full border-l-sky-500 border-4 border-solid border-black/10 animate-spin
+}
+
+.table {
+
+    &-middle,
+    &-small {
+        @apply center px-1 md:px-2 lg:px-3 text-center text-xs grow-0 shrink-0
+    }
+
+    &-grow {
+        @apply grow-0 md:grow
+    }
+
+    &-middle {
+        @apply w-14 md:w-16 xl:w-20
+    }
+
+    &-small {
+        @apply w-10 md:w-12 xl:w-16
+    }
+
+    &-prices {
+        @apply bg-stone-lightest
+    }
+}
+
+.catalogue {
+
+    &-center {
+        @apply center flex-col text-center
+    }
+
+    &-divider {
+        @apply col-span-full border-b border-stone-light
+    }
+
+    &-double {
+        @apply col-span-2 catalogue:col-span-1
+    }
+
+    &-header {
+        @apply min-h-12 bg-stone-light px-1 py-1 text-xs overflow-hidden
+    }
+
+    &-item {
+
+        &:not(.catalogue-priceable):not([class*="bg-"]) {
+            @apply bg-white
+        }
+
+        &:not(.catalog-item-line_image-wrapper) {
+            @apply overflow-hidden
+        }
+
+        @apply text-[12px] leading-4 px-1 sm:px-2 py-1px
+    }
+
+    &-priceable {
+        @apply bg-stone-lightest
+    }
+
+    &-titleable {
+        >div {
+            @apply center text-center flex-col first:font-bold first:catalogue:hidden
+        }
+
+        @apply grid-rows-[auto_1fr] catalogue:grid-rows-1
+    }
+
+
+}
+
+.categories {
+    .group:hover>a::after {
+        @apply rotate-90
+    }
+
+    button:hover::after {
+        @apply rotate-180
+    }
+
+    .group>a::after {
+        content: "\25BC";
+
+        @apply inline-block ml-1 transition-transform
+    }
+
+    .group>a::after {
+        @apply -rotate-90
+    }
+}
+
+.arrowed {
+    &::after {
+        content: "\25BC";
+        @apply inline-block ml-1 transition-transform
+    }
+
+    &.rotated::after {
+        @apply rotate-180
+    }
+
+    &.rotatable:hover::after {
+        @apply rotate-180
+    }
+}
+
+.shadowed {
+    @apply drop-shadow-md
+}
+
+.open-header-btn {
+    .c-pointer {
+        @apply hidden lg:block absolute lg:relative drop-shadow-md border border-slate-200 lg:drop-shadow-none top-8 bg-white
+    }
+}
+
+@layer components {
+    .custom-scrollbar {
+        @apply overflow-y-scroll;
+
+        /* Firefox */
+        scrollbar-width: thin;
+        scrollbar-color: #6f6f6f #f6f6f6;
+    }
+
+    /* Chrome, Safari */
+    .custom-scrollbar::-webkit-scrollbar {
+        width: 5px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-track {
+        @apply bg-gray-200;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+        @apply bg-gray-400;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        @apply bg-gray-500;
+    }
+}
+
+.dropdown-trigger:has(input:checked)+.dropdown-block {
+    @apply block hover:z-50 z-10
+}
+
+.rotate {
+    &-90 {
+        &--90 {
+            &.revert {
+                @apply -rotate-90
+            }
+
+            @apply rotate-90
+        }
+    }
+}
+
+.dropdown {
+
+    &.opened {
+
+        svg {
+            @apply rotate-180
+        }
+
+        .dropdown__show-more:nth-child(1) {
+            @apply hidden
+        }
+    }
+
+    &:not(.opened) {
+
+        .dropdown__show-more:nth-child(2) {
+            @apply hidden
+        }
+    }
+}
+
+.price-types-block {
+    @apply c-pointer
+}
+
+.flash-class {
+    a {
+        @apply block w-fit mt-2 px-4 py-2 bg-blue-700 text-white text-center font-bold no-underline transition duration-200 ease-in-out hover:bg-blue-800 hover:scale-105 cursor-pointer;
+    }
+}
+
+.modal-close::after {
+    content: '\2716';
+    @apply absolute text-4xl text-main top-4 right-4 hover-opacity leading-9
+}
+
+.accent-border {
+    @apply border-l-8 border-main
+}
+
+.arrow-right {
+    &::after {
+        content: "\276F";
+        @apply inline-block ml-1 transition-transform
+    }
+}
