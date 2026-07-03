@@ -160,14 +160,42 @@ class Category extends Model
     {
         $categories ??= collect([$this]);
 
-        return $categories->flatMap(fn(Category $category) => collect([$category])->merge(
-            $this->flattenChilds(
-                $category
-                    ->childs()
-                    ->when($onlyWithItems, fn($query) => $query->whereHas('items', fn($query) => $query->available()))
-                    ->get(),
-            ),
-        ));
+        $parentUuids = $categories->pluck('uuid');
+        $allChildren = collect();
+
+        while ($parentUuids->isNotEmpty()) {
+            $children = Category::query()
+                ->notHidden()
+                ->when($onlyWithItems, fn($query) => $query->whereHas('items', fn($query) => $query->available()))
+                ->whereIn('parent_uuid', $parentUuids)
+                ->orderBy('default_sort')
+                ->get();
+
+            if ($children->isEmpty()) {
+                break;
+            }
+
+            $allChildren = $allChildren->merge($children);
+            $parentUuids = $children->pluck('uuid');
+        }
+
+        $childrenByParent = $allChildren->groupBy('parent_uuid');
+
+        $result = collect();
+        $stack = collect($categories->reverse()->all());
+
+        while ($stack->isNotEmpty()) {
+            $category = $stack->pop();
+            $result->push($category);
+
+            if ($childrenByParent->has($category->uuid)) {
+                foreach ($childrenByParent[$category->uuid]->reverse() as $child) {
+                    $stack->push($child);
+                }
+            }
+        }
+
+        return $result;
     }
 
     public function flatChilds(): Attribute

@@ -383,12 +383,16 @@ class Item extends Model
         return Attribute::make(fn(?string $value): IsAdjustableValueObject => new IsAdjustableValueObject($value));
     }
 
+    private static ?Collection $adjustableUuids = null;
+
     public function hasAdjustable(): bool
     {
-        return DB::table('attribute_item')
-            ->where('item_uuid', $this->uuid)
+        self::$adjustableUuids ??= DB::table('attribute_item')
             ->where('attribute_id', 4)
-            ->exists();
+            ->pluck('item_uuid')
+            ->flip();
+
+        return self::$adjustableUuids->has($this->uuid);
     }
 
     public function isComponent(): Attribute
