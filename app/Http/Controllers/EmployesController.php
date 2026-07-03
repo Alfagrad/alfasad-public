@@ -3,20 +3,21 @@
 namespace App\Http\Controllers;
 
 use App\Models\Employees;
+use Illuminate\Support\Collection;
 
 class EmployesController extends Controller
 {
 
+    private static ?Collection $employesDepartments = null;
+
     public function open()
     {
-        $employesDepartments =Employees::orderBy('sort_row', 'desc')->get()->groupBy('order');
-        return view('employes.employes', compact('employesDepartments'));
+        return view('employes.employes', ['employesDepartments' => $this->getEmployesDepartments()]);
     }
 
     public function employes()
     {
-        $employesDepartments = Employees::orderBy('sort_row', 'desc')->get()->groupBy('order');
-        return view('employes.employes', compact('employesDepartments'));
+        return view('employes.employes', ['employesDepartments' => $this->getEmployesDepartments()]);
     }
 
 
@@ -24,7 +25,14 @@ class EmployesController extends Controller
     public function private()
     {
         $isInnerPart = true;
-        $employesDepartments = Employees::orderBy('sort_row', 'desc')->get()->groupBy('order');
-        return view('employes.employes', compact('employesDepartments', 'isInnerPart'));
+        return view('employes.employes', [
+            'employesDepartments' => $this->getEmployesDepartments(),
+            'isInnerPart' => $isInnerPart,
+        ]);
+    }
+
+    private function getEmployesDepartments(): Collection
+    {
+        return self::$employesDepartments ??= Employees::orderBy('sort_row', 'desc')->get()->groupBy('order');
     }
 }

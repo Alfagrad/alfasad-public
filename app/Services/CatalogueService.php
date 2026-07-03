@@ -10,6 +10,15 @@ class CatalogueService
 {
     public static function getDescendantsList(Category $category, $includeEmpty = false): Collection
     {
+        return cache()->remember(
+            "catalogue_descendants_{$category->uuid}_" . ($includeEmpty ? '1' : '0'),
+            now()->addMinutes(5),
+            fn() => self::buildDescendantsList($category, $includeEmpty)
+        );
+    }
+
+    private static function buildDescendantsList(Category $category, $includeEmpty): Collection
+    {
         $categories = Category::notHidden()
             ->orderBy('default_sort')
             ->get()

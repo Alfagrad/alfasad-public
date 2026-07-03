@@ -38,17 +38,28 @@ class CookieConsentManager
     /** Модель */
     public function consent(): CookieConsent
     {
-        $consent = $this->consent ?? CookieConsent::suitable($this->token)->first() ?? $this->create(CookieConsents::Pending, $this->token) ?? new CookieConsent();
+        $consent = $this->consent ?? CookieConsent::firstOrCreate(
+            ['token' => $this->token],
+            [
+                'profile_id' => profile()->id,
+                'ip' => request()->ip(),
+                'session_id' => request()->session()->getId(),
+                'status' => CookieConsents::Pending->value,
+                'date' => now(),
+            ]
+        );
+
         if (auth()->check() && !$consent->profile_id) {
             $consent->update(['profile_id' => profile()->id]);
         }
+
         return $consent;
     }
 
     /** Существует ли модель */
     public function exists(?CookieConsent $consent = null): bool
     {
-        return ($this->consent ?? $consent)->exists();
+        return ($this->consent ?? $consent)->exists;
     }
 
     /** Сообщение о статусе */
