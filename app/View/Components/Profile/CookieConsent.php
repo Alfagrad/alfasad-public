@@ -15,7 +15,7 @@ class CookieConsent extends Component
 
     public function __construct()
     {
-        $this->consent = profile()->cookie_consent;
+        $this->consent = cookieConsentManager()->consent;
     }
 
     public function render(): View|Closure|string

@@ -10,6 +10,8 @@ use Illuminate\View\View;
 
 class LeftMenuComposer
 {
+    private static ?int $newItemsCount = null;
+
     public function compose(View $view)
     {
 
@@ -43,7 +45,7 @@ class LeftMenuComposer
         // }
 
         // Количество новинок в левом верхнем меню
-        $new_items_count = Item::whereAttribute('is_new_item')
+        $new_items_count = self::$newItemsCount ??= Item::whereAttribute('is_new_item')
             ->where(function ($query) {
                 $query->whereExistsSomeAmount('amount');
             })

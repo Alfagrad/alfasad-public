@@ -17,7 +17,13 @@ class LogServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        $logFile = storage_path('/logs/laravel-' . posix_getpwuid(posix_geteuid())['name'] . '.log');
+        if (function_exists('posix_getpwuid')) {
+            $user = posix_getpwuid(posix_geteuid())['name'];
+        } else {
+            $user = getenv('USERNAME') ?: 'unknown';
+        }
+
+        $logFile = storage_path('/logs/laravel-' . $user . '.log');
 
         $handler = new RotatingFileHandler($logFile, 14);
 
